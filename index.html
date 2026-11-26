@@ -1,0 +1,1165 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ВАШ АВТОСЕРВИС — ремонт двигателей и КПП</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.5;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --dark-grey: #1a1a1a;
+            --card-grey: #222222;
+            --neon-orange: #ff5e00;
+            --neon-yellow: #f7d000;
+            --white: #ffffff;
+            --grey-text: #b0b0b0;
+            --shadow-glow: 0 0 20px rgba(255, 94, 0, 0.4);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+            --whatsapp-green: #25D366;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 60px;
+            background: var(--neon-orange);
+            color: var(--black);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 0 15px rgba(255, 94, 0, 0.6);
+            text-decoration: none;
+            border: 2px solid transparent;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: transparent;
+            border-color: var(--neon-orange);
+            color: var(--neon-orange);
+            box-shadow: 0 0 30px rgba(255, 94, 0, 0.9);
+            transform: scale(1.02) translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--neon-orange);
+            color: var(--neon-orange);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--neon-orange);
+            color: var(--black);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 94, 0, 0.25);
+            padding: 12px 0;
+            transition: var(--transition);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 30%, var(--neon-orange) 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 94, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--neon-orange);
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            text-shadow: 0 0 12px var(--neon-orange);
+        }
+
+        .nav {
+            display: flex;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--neon-orange);
+            transition: var(--transition);
+            box-shadow: 0 0 10px var(--neon-orange);
+        }
+
+        .nav a:hover {
+            color: var(--neon-orange);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-phone {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--white);
+            background: rgba(255, 94, 0, 0.15);
+            padding: 12px 22px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 94, 0, 0.6);
+            text-decoration: none;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .header-phone:hover {
+            background: var(--neon-orange);
+            color: var(--black);
+            box-shadow: var(--shadow-glow);
+            border-color: var(--neon-orange);
+        }
+
+        .hero {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=2070&auto=format&fit=crop');
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.9) 100%);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            padding-top: 100px;
+            padding-bottom: 60px;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            width: 100%;
+            overflow: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 7.5vw, 5.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            text-shadow: 0 0 30px rgba(0,0,0,0.8);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .hero h1 span {
+            color: var(--neon-orange);
+            text-shadow: 0 0 25px var(--neon-orange), 0 0 50px rgba(255,94,0,0.5);
+        }
+
+        .hero p {
+            font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+            font-weight: 500;
+            color: #e0e0e0;
+            margin-bottom: 40px;
+            max-width: 650px;
+            text-shadow: 0 0 15px rgba(0,0,0,0.9);
+            border-left: 5px solid var(--neon-orange);
+            padding-left: 24px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .hero .btn {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            padding: 18px 40px;
+            box-shadow: 0 0 40px rgba(255, 94, 0, 0.7);
+            max-width: 100%;
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        section {
+            padding: 100px 0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 5vw, 3rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--neon-orange);
+            box-shadow: 0 0 20px var(--neon-orange);
+            border-radius: 4px;
+        }
+
+        .section-sub {
+            color: var(--grey-text);
+            font-weight: 500;
+            margin-bottom: 56px;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            max-width: 600px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .services {
+            background: var(--black);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            margin-top: 48px;
+            width: 100%;
+        }
+
+        .service-card {
+            background: var(--card-grey);
+            border-radius: var(--border-radius);
+            padding: 36px 28px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-orange), var(--neon-yellow));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(255, 94, 0, 0.5);
+            box-shadow: 0 20px 40px rgba(255, 94, 0, 0.15), 0 0 30px rgba(255, 94, 0, 0.2);
+            background: #1e1e1e;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 3.2rem;
+            margin-bottom: 24px;
+            display: inline-block;
+            filter: drop-shadow(0 0 12px var(--neon-orange));
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(2deg);
+            filter: drop-shadow(0 0 25px var(--neon-orange));
+        }
+
+        .service-card h3 {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            color: var(--white);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .service-card p {
+            color: var(--grey-text);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            line-height: 1.6;
+            font-weight: 400;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .advantages {
+            background: linear-gradient(145deg, #0f0f0f, #0a0a0a);
+            position: relative;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+            width: 100%;
+        }
+
+        .advantage-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: rgba(34, 34, 34, 0.6);
+            padding: 32px 24px;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 94, 0, 0.2);
+            transition: var(--transition);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .advantage-item:hover {
+            border-color: var(--neon-orange);
+            box-shadow: 0 0 30px rgba(255, 94, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .check-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            background: var(--neon-orange);
+            border-radius: 50%;
+            color: var(--black);
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            box-shadow: 0 0 25px rgba(255, 94, 0, 0.5);
+            flex-shrink: 0;
+        }
+
+        .advantage-item h4 {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--white);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .advantage-item p {
+            color: var(--grey-text);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            line-height: 1.5;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .gallery {
+            background: var(--black);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 48px;
+            width: 100%;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            aspect-ratio: 4 / 3;
+            border: 1px solid rgba(255, 94, 0, 0.15);
+            transition: var(--transition);
+            cursor: pointer;
+            background: var(--card-grey);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1), filter 0.4s ease;
+            filter: brightness(0.9) contrast(1.05);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(255, 94, 0, 0.25) 100%);
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--neon-orange);
+            box-shadow: 0 20px 45px rgba(255, 94, 0, 0.25), 0 0 30px rgba(255, 94, 0, 0.2);
+            transform: translateY(-6px);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.05) contrast(1.1);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        @media (max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .gallery-grid .gallery-item:last-child {
+                grid-column: span 2;
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .gallery-grid .gallery-item:last-child {
+                grid-column: auto;
+                aspect-ratio: 4 / 3;
+            }
+            .gallery-item {
+                aspect-ratio: 4 / 3;
+            }
+        }
+
+        .contacts {
+            background: var(--black);
+        }
+
+        .contacts-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            width: 100%;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+            width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .contact-block {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            color: var(--neon-orange);
+            filter: drop-shadow(0 0 12px var(--neon-orange));
+            min-width: 40px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .contact-block h4 {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--grey-text);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .contact-block p,
+        .contact-block a {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+            line-height: 1.4;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .contact-block a:hover {
+            color: var(--neon-orange);
+            text-shadow: 0 0 15px var(--neon-orange);
+        }
+
+        .socials-block {
+            margin-top: 8px;
+        }
+
+        .socials-block h4 {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--grey-text);
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .socials-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: var(--white);
+            background: var(--card-grey);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .social-btn .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .social-btn .social-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--neon-orange);
+            color: var(--black);
+            box-shadow: 0 0 25px rgba(255, 94, 0, 0.4);
+        }
+
+        .social-btn.vk:hover { background: #0077FF; color: #fff; border-color: #0077FF; }
+        .social-btn.tg:hover { background: #229ED9; color: #fff; border-color: #229ED9; }
+        .social-btn.yt:hover { background: #FF0000; color: #fff; border-color: #FF0000; }
+
+        .whatsapp-cta {
+            background: var(--card-grey);
+            padding: 56px 40px;
+            border-radius: 28px;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            width: 100%;
+            text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .whatsapp-cta h3 {
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .whatsapp-cta .cta-sub {
+            color: var(--grey-text);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            max-width: 420px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 22px 48px;
+            font-weight: 800;
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 60px;
+            background: var(--whatsapp-green);
+            color: #ffffff;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.5);
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+
+        .whatsapp-btn svg {
+            width: 32px;
+            height: 32px;
+            fill: #ffffff;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn:hover {
+            background: #1ebe5b;
+            box-shadow: 0 0 40px rgba(37, 211, 102, 0.8);
+            transform: scale(1.03) translateY(-3px);
+        }
+
+        .whatsapp-btn:hover svg {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .cta-hint {
+            color: var(--grey-text);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            max-width: 380px;
+            line-height: 1.5;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .footer {
+            background: #050505;
+            border-top: 1px solid rgba(255, 94, 0, 0.15);
+            padding: 36px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer p {
+            color: #6a6a6a;
+            font-weight: 500;
+            font-size: 0.9rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .footer .demo-label {
+            color: var(--neon-orange);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            padding: 6px 16px;
+            border: 1px dashed rgba(255, 94, 0, 0.5);
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content,
+        .service-card,
+        .advantage-item,
+        .gallery-item {
+            animation: fadeUp 0.9s ease forwards;
+        }
+
+        .service-card:nth-child(2) { animation-delay: 0.1s; }
+        .service-card:nth-child(3) { animation-delay: 0.2s; }
+        .service-card:nth-child(4) { animation-delay: 0.3s; }
+        .advantage-item:nth-child(2) { animation-delay: 0.1s; }
+        .advantage-item:nth-child(3) { animation-delay: 0.2s; }
+        .advantage-item:nth-child(4) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.15s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+
+        @media (max-width: 992px) {
+            .contacts-wrapper {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+            .whatsapp-cta {
+                padding: 44px 28px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .header .container {
+                justify-content: space-between;
+            }
+            .nav {
+                display: none;
+            }
+            .header-phone {
+                font-size: 0.85rem;
+                padding: 10px 16px;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+            .hero {
+                background-attachment: scroll;
+                background-size: cover;
+                background-position: center center;
+                min-height: 100svh;
+            }
+            .hero p {
+                padding-left: 16px;
+                border-left-width: 4px;
+            }
+            .contact-block p,
+            .contact-block a {
+                font-size: 1.1rem;
+            }
+            .footer .container {
+                flex-direction: column;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header .container {
+                flex-wrap: nowrap;
+                gap: 8px;
+            }
+            .logo {
+                font-size: 1.2rem;
+                letter-spacing: 1px;
+            }
+            .header-phone {
+                font-size: 0.75rem;
+                padding: 8px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero .btn {
+                padding: 16px 24px;
+                font-size: 0.9rem;
+                width: 100%;
+                text-align: center;
+            }
+            .hero .container {
+                padding-top: 120px;
+            }
+            .service-card {
+                padding: 28px 20px;
+            }
+            .whatsapp-cta {
+                padding: 36px 20px;
+                border-radius: 20px;
+            }
+            .whatsapp-cta h3 {
+                font-size: 1.4rem;
+            }
+            .btn {
+                padding: 14px 24px;
+                font-size: 0.85rem;
+            }
+            .advantage-item {
+                padding: 24px 18px;
+            }
+            .service-icon {
+                font-size: 2.6rem;
+            }
+            .check-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.5rem;
+            }
+            .contact-icon {
+                font-size: 1.5rem;
+                min-width: 32px;
+            }
+            .social-btn {
+                padding: 10px 16px;
+                font-size: 0.8rem;
+            }
+            .whatsapp-btn {
+                padding: 18px 28px;
+                font-size: 0.95rem;
+                width: 100%;
+            }
+            .whatsapp-btn svg {
+                width: 26px;
+                height: 26px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .logo {
+                font-size: 1rem;
+            }
+            .header-phone {
+                font-size: 0.65rem;
+                padding: 6px 10px;
+            }
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .hero p {
+                font-size: 0.85rem;
+                padding-left: 12px;
+            }
+            .social-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">ВАШ <span>АВТОСЕРВИС</span></div>
+            <nav class="nav">
+                <a href="#services">Услуги</a>
+                <a href="#advantages">Преимущества</a>
+                <a href="#gallery">Цех</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <a href="tel:+78000000000" class="header-phone">8 (800) 000-00-00</a>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>ПРОФЕССИОНАЛЬНЫЙ РЕМОНТ <span>ДВИГАТЕЛЕЙ</span> И КПП</h1>
+                <p>Центр по продаже и установке контрактных двигателей и КПП. Гарантия. Качество.</p>
+                <a href="#" class="btn">Записаться на диагностику</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Услуги</h2>
+            <p class="section-sub">Мы решаем любые задачи по двигателю и трансмиссии — от диагностики до полной замены.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Замена двигателя</h3>
+                    <p>Установка контрактных и новых ДВС с гарантией. Подбор под ваш бюджет и задачи.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚙️</div>
+                    <h3>Ремонт КПП</h3>
+                    <p>Восстановление МКПП и АКПП любой сложности. Точная диагностика и качественные запчасти.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Диагностика</h3>
+                    <p>Компьютерная и механическая диагностика двигателя и КПП. Выявим причину за 30 минут.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Подбор контрактных запчастей</h3>
+                    <p>Поможем найти и привезти оригинальные агрегаты из Японии, Европы и Кореи.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="advantages" id="advantages">
+        <div class="container">
+            <h2 class="section-title">Почему мы</h2>
+            <p class="section-sub">Нам доверяют сотни автовладельцев — и вот почему.</p>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <div class="check-icon">✓</div>
+                    <h4>Опытные мастера</h4>
+                    <p>Стаж специалистов от 10 лет, работаем с любыми марками авто.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="check-icon">✓</div>
+                    <h4>Честные цены</h4>
+                    <p>Прозрачная смета без скрытых платежей. Фиксируем стоимость до начала работ.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="check-icon">✓</div>
+                    <h4>Гарантия на все работы</h4>
+                    <p>Даём письменную гарантию до 12 месяцев на ремонт и установку.</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="check-icon">✓</div>
+                    <h4>Своё наличие запчастей</h4>
+                    <p>Собственный склад контрактных двигателей и КПП — не ждёте поставку.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Наш цех</h2>
+            <p class="section-sub">Загляните внутрь — современное оборудование и чистота на каждом рабочем месте.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1200&auto=format&fit=crop" alt="Ремонтный цех автосервиса — рабочая зона">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1200&auto=format&fit=crop" alt="Диагностическое оборудование в цехе">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop" alt="Мастера за работой в цехе">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <div class="contacts-wrapper">
+                <div class="contact-info">
+                    <h2 class="section-title" style="margin-bottom: 24px;">Контакты</h2>
+                    <div class="contact-block">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>г. Омск, ул. Ваша улица, 1</p>
+                        </div>
+                    </div>
+                    <div class="contact-block">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Телефон</h4>
+                            <a href="tel:+78000000000">8 (800) 000-00-00</a>
+                        </div>
+                    </div>
+                    <div class="contact-block">
+                        <div class="contact-icon">⏰</div>
+                        <div>
+                            <h4>Режим работы</h4>
+                            <p>Ежедневно с 9:00 до 20:00</p>
+                        </div>
+                    </div>
+
+                    <div class="socials-block">
+                        <h4>Мы в соцсетях</h4>
+                        <div class="socials-list">
+                            <a href="#" class="social-btn vk">
+                                <span class="social-icon">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.575 2.389 7.211 2.389z"/></svg>
+                                </span>
+                                ВКонтакте
+                            </a>
+                            <a href="#" class="social-btn tg">
+                                <span class="social-icon">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                                </span>
+                                Telegram
+                            </a>
+                            <a href="#" class="social-btn yt">
+                                <span class="social-icon">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                </span>
+                                YouTube
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="whatsapp-cta">
+                    <h3>Оставьте заявку</h3>
+                    <p class="cta-sub">Перезвоним в течение 15 минут и ответим на вопросы.</p>
+                    <a href="#" class="whatsapp-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Написать в WhatsApp
+                    </a>
+                    <p class="cta-hint">Нажмите, чтобы написать нам напрямую в WhatsApp. Мы ответим в течение 15 минут</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Ваш Автосервис — демо-версия</p>
+            <span class="demo-label">Демо-версия сайта</span>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+```
